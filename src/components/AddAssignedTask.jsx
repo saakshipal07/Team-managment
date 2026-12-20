@@ -1,6 +1,6 @@
 import React from 'react'
 
-function AddAssignedTask() {
+function AddAssignedTask({setViewpage}) {
   return (
     <div>
       <div>
@@ -16,6 +16,9 @@ function AddAssignedTask() {
            <textarea name="Description" id="describe">
            
            </textarea>
+           <button className='bg-green-400 px-5 py-2 ' onClick={()=>{
+            {setViewpage('dashboard')}
+           }}>Add Task</button>
 
 
         </form>
