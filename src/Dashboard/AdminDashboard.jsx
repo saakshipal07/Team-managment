@@ -1,17 +1,23 @@
 import React, { useEffect, useState } from 'react'
-import Addemployeeform from '../components/Addemployeeform'
+import Addemployeeform from '../components/Addemployeeform';
+import AddAssignedTask from '../components/AddAssignedTask';
+import EmployeeDashboard from './EmployeeDashboard';
 import { getdata } from '../utility/localstorage'
+import Header from '../components/Header';
 
-function AdminDashboard() {
+function AdminDashboard({head}) {
  
   const[employedata,setEmployedata]=useState([])
+  const[viewpage,setViewpage]=useState('');
+  const [selectdata,setSelectdata]=useState('')
 
-  const newemployee=()=>{
-    console.log("new employee adding")
+  const newemployee=(e)=>{
+   console.log(e)
   
   }
   const newtaskAssign=()=>{
     console.log("Newtask Assigned")
+   
   }
   useEffect(()=>{
     const data=getdata()
@@ -19,10 +25,9 @@ function AdminDashboard() {
     
   },[])
 
-  
-
   return (
-
+<>
+<Header head={head}/>
    <div>
     <div>
       <h2>Admin DashBoard</h2>
@@ -30,46 +35,51 @@ function AdminDashboard() {
 
     <div>
          <button onClick={()=>{
-      newemployee()   
+          setViewpage('Addnewemployee') 
     }}>Add new employee</button>
+
     <button onClick={()=>{
-      newtaskAssign()
-    }}>Assign task</button>
+      setViewpage('AssignNewtask')
+    }}>Assign task
+    </button>
     </div>
+
     <div>
       <div>Employee List</div>
       <ul>
         {
-         employedata.map((e)=>(
-          
-            <li> 
+         employedata.map((e,idx)=>(
+            <li key={idx}> 
               <div>{e.id}</div>
               <div>{e.name}</div>
               <div>{e.email}</div>
-              <button>View</button>
+              <button onClick={()=>{
+                setViewpage('EmployeeDashboard')
+                setSelectdata(e)
+                newtaskAssign()
+              }}>
+                view
+              </button>
             </li>
-         
-
-         ))
-        }
-
+         )) }
       </ul>
-        {/* {
-          employedata.map((e)=>{
-            <li> data
-              <div className='bg-green-500'>{e.id}</div>
-              <div className='bg-blue-600'>{e.name}</div>
-              <div>{e.email}</div>
-            </li>
-
-          })
-        } */}
       
     </div>
-    
+
+      {viewpage==='Addnewemployee' && <Addemployeeform/>}
+       {viewpage ==='AssignNewtask' && <AddAssignedTask/>}
+       {viewpage ==='EmployeeDashboard' && selectdata && <EmployeeDashboard employ={selectdata}/> }
+
+  
 
    </div>
+ 
+   
+   
+   </>
   )
+ 
+
 }
 
 export default AdminDashboard;
